@@ -28,8 +28,11 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-me")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
-
+ALLOWED_HOSTS = [
+    "slidecraft-ai-slide-generator-2.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
 
 # Application definition
 
