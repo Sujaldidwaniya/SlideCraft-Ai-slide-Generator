@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlideCraft AI — Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        :root {
+            --bg: #faf9f7;
+            --white: #ffffff;
+            --ink: #1a1814;
+            --ink-2: #5a5650;
+            --ink-3: #9e9a94;
+            --border: #e8e4de;
+            --accent: #e8531a;
+            --accent-hover: #d4480f;
+            --accent-light: #fff1ec;
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'DM Sans', system-ui, sans-serif;
+        }
+ 
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 64px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+ 
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+ 
+        .brand-icon {
+            width: 34px; height: 34px;
+            background: var(--ink);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+ 
+        .brand-icon svg { width: 16px; height: 16px; color: #fff; }
+ 
+        .brand-name {
+            font-family: var(--serif);
+            font-size: 18px;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+ 
+        .brand-name span { color: var(--accent); }
+ 
+        .header-right { font-size: 13px; color: var(--ink-3); }
+ 
+        .header-right a {
+            color: var(--accent); font-weight: 600;
+            text-decoration: none; margin-left: 4px;
+        }
+        .header-right a:hover { text-decoration: underline; }
+ 
+        .page {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 64px);
+        }
+ 
+        /* Left panel */
+        .left {
+            background: var(--ink);
+            padding: 60px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        .left::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 360px; height: 360px;
+            border-radius: 50%;
+            background: rgba(232,83,26,0.13);
+            pointer-events: none;
+        }
+ 
+        .left::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; left: -60px;
+            width: 260px; height: 260px;
+            border-radius: 50%;
+            background: rgba(232,83,26,0.07);
+            pointer-events: none;
+        }
+ 
+        .left-top { position: relative; z-index: 1; }
+ 
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(232,83,26,0.18);
+            color: #ff8c60;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 13px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            letter-spacing: 0.04em;
+        }
+ 
+        .badge-dot { width: 5px; height: 5px; background: #ff8c60; border-radius: 50%; }
+ 
+        .left h2 {
+            font-family: var(--serif);
+            font-size: clamp(30px, 3vw, 46px);
+            font-weight: 400;
+            line-height: 1.1;
+            color: #fff;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+        }
+ 
+        .left h2 em { font-style: italic; color: #ff8c60; }
+ 
+        .left p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.48);
+            line-height: 1.7;
+            max-width: 320px;
+        }
+ 
+        .features {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+ 
+        .feature { display: flex; align-items: center; gap: 14px; }
+ 
+        .feature-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+ 
+        .feature-icon svg { width: 16px; height: 16px; color: #ff8c60; }
+ 
+        .feature-text { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+        .feature-text strong { color: rgba(255,255,255,0.9); font-weight: 600; display: block; margin-bottom: 1px; }
+ 
+        /* Right panel */
+        .right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 24px;
+        }
+ 
+        .card {
+            width: 100%;
+            max-width: 420px;
+        }
+ 
+        .card h1 {
+            font-family: var(--serif);
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+ 
+        .card .sub {
+            font-size: 14px;
+            color: var(--ink-3);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+ 
+        .form { display: flex; flex-direction: column; gap: 15px; }
+ 
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+ 
+        .field { display: flex; flex-direction: column; gap: 6px; }
+ 
+        .field label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+ 
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 0 14px;
+            gap: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+ 
+        .input-wrap:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232,83,26,0.10);
+        }
+ 
+        .input-wrap svg { width: 16px; height: 16px; color: var(--ink-3); flex-shrink: 0; }
+ 
+        .input-wrap input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: var(--sans);
+            font-size: 14px;
+            color: var(--ink);
+            padding: 13px 0;
+        }
+ 
+        .input-wrap input::placeholder { color: var(--ink-3); }
+ 
+        .eye-btn {
+            background: none; border: none; cursor: pointer;
+            color: var(--ink-3); display: flex; align-items: center; padding: 0;
+            transition: color 0.15s;
+        }
+        .eye-btn:hover { color: var(--ink-2); }
+        .eye-btn svg { width: 16px; height: 16px; }
+ 
+        /* Password strength */
+        .strength-bar {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+        }
+ 
+        .strength-seg {
+            flex: 1;
+            height: 3px;
+            border-radius: 50px;
+            background: var(--border);
+            transition: background 0.25s;
+        }
+ 
+        .strength-label {
+            font-size: 11px;
+            color: var(--ink-3);
+            margin-top: 4px;
+        }
+ 
+        .submit {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px;
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            margin-top: 4px;
+        }
+        .submit:hover { background: var(--accent-hover); }
+        .submit:active { transform: scale(0.98); }
+ 
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+        }
+ 
+        .divider-line { flex: 1; height: 1px; background: var(--border); }
+        .divider span { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+ 
+        .google-btn {
+            width: 100%;
+            background: var(--white);
+            color: var(--ink);
+            border: 1.5px solid var(--border);
+            border-radius: 50px;
+            padding: 13px;
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .google-btn:hover { border-color: #c8c4be; background: #f7f5f2; }
+        .google-btn svg { width: 18px; height: 18px; }
+ 
+        .terms {
+            font-size: 11.5px;
+            color: var(--ink-3);
+            text-align: center;
+            line-height: 1.6;
+        }
+        .terms a { color: var(--ink-2); text-decoration: underline; }
+ 
+        .switch {
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-3);
+            margin-top: 8px;
+        }
+ 
+        .switch a {
+            color: var(--accent); font-weight: 600; text-decoration: none;
+        }
+        .switch a:hover { text-decoration: underline; }
+ 
+        @media (max-width: 768px) {
+            .page { grid-template-columns: 1fr; }
+            .left { display: none; }
+            header { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+ 
+<header>
+    <a class="brand" href="#">
+        <div class="brand-icon">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1.5" y="2.5" width="13" height="11" rx="2"/>
+                <line x1="4.5" y1="6.5" x2="11.5" y2="6.5"/>
+                <line x1="4.5" y1="9.5" x2="8.5" y2="9.5"/>
+            </svg>
+        </div>
+        <span class="brand-name">SlideCraft <span>AI</span></span>
+    </a>
+    <div class="header-right">
+        Already have an account?
+       <a href="{% url 'login' %}">Sign in</a>
+    </div>
+</header>
+ 
+<div class="page">
+ 
+    <div class="left">
+        <div class="left-top">
+            <div class="badge"><div class="badge-dot"></div> Free to get started</div>
+            <h2>Create slides<br>that <em>impress</em></h2>
+            <p>Join thousands of people who build beautiful presentations with SlideCraft AI every day.</p>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 1v14M1 8h14"/>
+                    </svg>
+                </div>
+                <div class="feature-text">
+                    <strong>Free forever plan</strong>
+                    Start building at no cost
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="5" height="5" rx="1"/>
+                        <rect x="9" y="2" width="5" height="5" rx="1"/>
+                        <rect x="2" y="9" width="5" height="5" rx="1"/>
+                        <rect x="9" y="9" width="5" height="5" rx="1"/>
+                    </svg>
+                </div>
+                <div class="feature-text">
+                    <strong>Unlimited slide decks</strong>
+                    No limits on what you create
+                </div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 7H3M8 2l5 5-5 5"/>
+                    </svg>
+                </div>
+                <div class="feature-text">
+                    <strong>Export & share anywhere</strong>
+                    PDF, PNG, or shareable link
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="right">
+        <div class="card">
+            <h1>Create your account</h1>
+            <p class="sub">Get started for free — no credit card required.</p>
+ 
+            <form class="form" method="post" action="{% url 'signup' %}">
+                {% csrf_token %}
+                {% if error %}<div style="padding:10px 12px;border-radius:10px;background:#fff1ec;color:#b9380d;font-size:13px;">{{ error }}</div>{% endif %}
+                <div class="name-row">
+                    <div class="field">
+                        <label>First name</label>
+                        <div class="input-wrap">
+                            <input type="text" name="first_name" placeholder="Alex" autocomplete="given-name" required/>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Last name</label>
+                        <div class="input-wrap">
+                            <input type="text" name="last_name" placeholder="Johnson" autocomplete="family-name"/>
+                        </div>
+                    </div>
+                </div>
+ 
+                <div class="field">
+                    <label>Email address</label>
+                    <div class="input-wrap">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/>
+                            <polyline points="1.5 4 8 9 14.5 4"/>
+                        </svg>
+                        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required/>
+                    </div>
+                </div>
+ 
+                <div class="field">
+                    <label>Password</label>
+                    <div class="input-wrap">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="10" height="7" rx="1.5"/>
+                            <path d="M5 7V5a3 3 0 016 0v2"/>
+                        </svg>
+                        <input type="password" name="password" id="signupPass" placeholder="Min. 8 characters" autocomplete="new-password" minlength="8" required oninput="checkStrength(this.value)"/>
+                        <button class="eye-btn" onclick="togglePass('signupPass', this)" tabindex="-1" aria-label="Toggle password visibility">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/>
+                                <circle cx="8" cy="8" r="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="strength-bar">
+                        <div class="strength-seg" id="s1"></div>
+                        <div class="strength-seg" id="s2"></div>
+                        <div class="strength-seg" id="s3"></div>
+                        <div class="strength-seg" id="s4"></div>
+                    </div>
+                    <div class="strength-label" id="strengthLabel"></div>
+                </div>
+ 
+                <button class="submit" type="submit">Create free account</button>
+ 
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span>or continue with</span>
+                    <div class="divider-line"></div>
+                </div>
+ 
+                <a class="google-btn" href="{% url 'google_login' %}" style="text-decoration:none;">
+                    <svg viewBox="0 0 18 18" fill="none">
+                        <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+                        <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/>
+                        <path d="M3.964 10.707A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" fill="#FBBC05"/>
+                        <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.961L3.964 7.293C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+                    </svg>
+                    Continue with Google
+                </a>
+ 
+                <p class="terms">
+                    By creating an account you agree to our
+                    <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                </p>
+            </form>
+ 
+            <p class="switch" style="margin-top: 16px;">
+                Already have an account? <a href="{% url 'login' %}">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>
+ 
+<script>
+    function togglePass(id, btn) {
+        const input = document.getElementById(id);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.innerHTML = show
+            ? `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><line x1="2" y1="2" x2="14" y2="14"/></svg>`
+            : `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg>`;
+    }
+ 
+    function checkStrength(val) {
+        const segs = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+        const label = document.getElementById('strengthLabel');
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+ 
+        const colors = ['#e8531a', '#f59e0b', '#3b82f6', '#22c55e'];
+        const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+        const labelColors = ['', '#e8531a', '#f59e0b', '#3b82f6', '#22c55e'];
+ 
+        segs.forEach((s, i) => {
+            s.style.background = i < score ? colors[score - 1] : 'var(--border)';
+        });
+ 
+        label.textContent = val.length ? labels[score] : '';
+        label.style.color = labelColors[score];
+    }
+</script>
+</body>
+</html>
